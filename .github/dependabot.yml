@@ -1,0 +1,18 @@
+# 依存パッケージと GitHub Actions の更新を週次で PR 提案する。
+# 脆弱性の自動修正 PR は、リポジトリ設定で Dependabot alerts / security updates を有効にすると追加で動く。
+version: 2
+updates:
+  - package-ecosystem: "npm"
+    directory: "/divination-app"
+    schedule:
+      interval: "weekly"
+      timezone: "Asia/Tokyo"
+    open-pull-requests-limit: 5
+    groups:
+      minor-and-patch:
+        update-types: ["minor", "patch"]
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "monthly"
+      timezone: "Asia/Tokyo"
